@@ -27,24 +27,13 @@ class FornitoriController extends BaseController
     {
         $data['fornitori'] = $this->FornitoriModel->getFornitori();
 
-        /*foreach ($data['fornitori'] as &$fornitore) {
-            $idFornitore = $fornitore['id'];
-            $fornitore['tipiLicenze'] = $tipiLicenzeModel->getTipiLicenzaByFornitore($idFornitore);
-        }*/
-
-
         foreach ($data['fornitori'] as &$fornitore) {
             $id = $fornitore["id"];
-            log_message('info', '==============Elaboro il fornitore con ID: ' . $id . ' - Nome: ' . $fornitore["nome"]);
-            //log_message('info', 'Numero di licenze trovate: ' . ($licenzeCount[$id] ?? 0));    
-            //$fornitore["numLicenze"] = $licenzeCount[$id] ?? 0;    
             $fornitore["tipiLicenze"] = $this->tipiLicenzeModel->getTipiLicenzeByFornitore($id);
-            //log_message('info', '==============Fornitore ID elaborato con successo: ' . $fornitore["id"] . ' - Nome: ' . $fornitore["nome"] . ' - NumLicenze: ' . $fornitore["numLicenze"] . ' - TipiLicenze: ' . print_r($fornitore["tipiLicenze"], true));
         }
-        unset($fornitore); // Termina la referenza*/
+        unset($fornitore); // Termina la referenza
+
         $data['title'] = 'Elenco Fornitori';
-        //session()->set(['route'=>'fornitori']);
-        //dd($data);
         return view('fornitori/index', $data);
     }
 
